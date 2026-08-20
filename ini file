@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teman Saya Bijinya Ke Gunting</title>
+    <style>
+        /* Gaya Tampilan Dasar Website */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #0f2027);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff4757;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-top: 30px;
+            font-size: 2.5rem;
+        }
+
+        /* Gaya Kotak Foto Utama */
+        .main-image-container {
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 4px solid #fff;
+        }
+
+        .main-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Gaya Elemen Cerita (Tersembunyi di Awal) */
+        .story-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-left: 5px solid #ff4757;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Gaya Pop-up Gambar Bijinya (Tersembunyi di Awal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #222;
+            padding: 15px;
+            border-radius: 15px;
+            max-width: 90%;
+            max-height: 80%;
+            text-align: center;
+            position: relative;
+            border: 3px solid #ff4757;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Tata Letak Tombol-Tombol di Pojok Bawah */
+        .button-group {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        /* Gaya Umum Tombol */
+        .btn {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-story {
+            background-color: #2ed573;
+            color: white;
+        }
+
+        .btn-biji {
+            background-color: #ff4757;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Judul Website -->
+    <h1>Teman Saya Bijinya Ke Gunting</h1>
+
+    <!-- Foto Pertama (Anak Pramuka) -->
+    <div class="main-image-container">
+        <img src="foto1.jpg" alt="Foto Teman">
+    </div>
+
+    <!-- Tempat Muncul Teks Cerita -->
+    <div id="storyContainer" class="story-box">
+        aku lagi di dalam toilet, sedang memotong buku anu ku, dan ketidak sengajaan aku memotong biji ku dan pala anu ku. seketika aku pun panik, tidak berani ngomong ke siapa siapa, aku hanya berdiam diri bermain hp di kamar, sementara biji ku berdarah mengalir deras, aku hanya bisa menahan air mata ku untuk jatuh. dan besoknya, biji ku tinggal 1 kaya Prabowo.
+    </div>
+
+    <!-- Pop-up Modal untuk Menampilkan Foto Kedua -->
+    <div id="bijiModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #ff4757; margin-top: 0;">Foto Bukti Bijinya</h3>
+            <img src="foto2.jpg" alt="Foto Biji">
+            <br>
+            <button class="close-btn" onclick="tutupBiji()">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Grup Tombol Interaktif di Pojok Kanan Bawah -->
+    <div class="button-group">
+        <button class="btn btn-story" onclick="tampilkanCerita()">Lihat Cerita</button>
+        <button class="btn btn-biji" onclick="tampilkanBiji()">Lihat Bijinya</button>
+    </div>
+
+    <script>
+        // Fungsi untuk memunculkan dan menghilangkan teks cerita (Sistem Toggle)
+        function tampilkanCerita() {
+            var cerita = document.getElementById("storyContainer");
+            if (cerita.style.display === "none" || cerita.style.display === "") {
+                cerita.style.display = "block";
+                cerita.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                cerita.style.display = "none";
+            }
+        }
+
+        // Fungsi untuk membuka pop-up foto kedua
+        function tampilkanBiji() {
+            document.getElementById("bijiModal").style.display = "flex";
+        }
+
+        // Fungsi untuk menutup pop-up foto kedua
+        function tutupBiji() {
+            document.getElementById("bijiModal").style.display = "none";
+        }
+
+        // Menutup pop-up secara otomatis jika area luar gambar diklik
+        window.onclick = function(event) {
+            var modal = document.getElementById("bijiModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
